@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}norm3-app Collections{% endblock %}
+
+{% block content %}
+<div class="page-stack">
+  <section class="hero-card">
+    <span class="eyebrow">Flexible Lists</span>
+    <h1>{{ project_name }}</h1>
+    <p class="subtitle">A starter for teams that need stable internal resource keys with admin-editable UI labels.</p>
+    <div class="hero-actions">
+      <a class="button" href="/admin/">Open admin</a>
+      <a class="button secondary" href="/health/">View health</a>
+    </div>
+  </section>
+
+  <div class="card-grid compact-grid">
+    {% for resource in resources %}
+    <article class="info-card mini-card">
+      <span class="eyebrow">{{ resource.key }}</span>
+      <h2>{{ resource.plural_label }}</h2>
+      <p>{{ resource.description }}</p>
+      <a class="button secondary" href="{{ resource.list_href }}">Open {{ resource.nav_label|lower }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
